@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Syne:wght@400;600;700&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0c10;--surface:#111318;--border:#1e2330;
+  --accent:#00e5a0;--accent2:#7c6aff;--warn:#ff6b35;
+  --text:#e8eaf0;--muted:#6b7494;
+}
+body{background:var(--bg);color:var(--text);font-family:'Syne',sans-serif;padding:1.5rem;min-height:100vh}
+.app{max-width:1100px;margin:0 auto}
+
+/* HEADER */
+.header{display:flex;align-items:center;gap:12px;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border)}
+.logo{width:38px;height:38px;background:linear-gradient(135deg,#00e5a0,#7c6aff);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;color:#000}
+.brand{font-size:1.1rem;font-weight:700;letter-spacing:.05em}
+.brand span{color:var(--accent)}
+.brand-sub{font-size:11px;color:var(--muted)}
+.badge{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:11px;padding:3px 10px;border-radius:4px}
+.badge-live{background:#0d1f18;border:1px solid var(--accent);color:var(--accent);animation:pulse 2s infinite}
+.badge-off{background:#1f0d0d;border:1px solid #ff4444;color:#ff4444}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* STATS */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:1.2rem}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1rem}
+.stat-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.stat-value{font-size:1.6rem;font-weight:700}
+.stat-sub{font-size:11px;color:var(--muted);margin-top:4px}
+.green{color:var(--accent)}.purple{color:var(--accent2)}.red{color:#ff4444}
+
+/* PANELS */
+.two-col{display:grid;grid-template-columns:1.5fr 1fr;gap:12px;margin-bottom:1.2rem}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1rem}
+.panel-title{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.dot{width:6px;height:6px;border-radius:50%}
+.dot-green{background:var(--accent)}.dot-red{background:#ff4444}.dot-amber{background:#f59e0b}.dot-purple{background:var(--accent2)}
+
+/* FLUX TABLE */
+.flux-table{font-family:'JetBrains Mono',monospace;font-size:11px}
+.flux-head{display:grid;grid-template-columns:1.2fr .7fr 1fr .8fr .7fr;gap:6px;color:var(--muted);padding:4px 0;border-bottom:1px solid var(--border);margin-bottom:4px}
+.flux-body{max-height:280px;overflow-y:auto}
+.flux-row{display:grid;grid-template-columns:1.2fr .7fr 1fr .8fr .7fr;gap:6px;padding:5px 0;border-bottom:1px solid #161920;align-items:center}
+.flux-row:last-child{border-bottom:none}
+.mono{font-family:'JetBrains Mono',monospace;font-size:11px}
+.muted{color:var(--muted)}
+.tag-type{color:var(--accent2);font-size:10px}
+.statut-tag{padding:2px 6px;border-radius:3px;font-size:10px;text-align:center}
+.empty{color:var(--muted);font-size:12px;padding:12px 0}
+
+/* BARS */
+.stat-bars{display:flex;flex-direction:column;gap:10px}
+.bar-row{display:flex;align-items:center;gap:8px}
+.bar-label{font-size:11px;color:var(--muted);min-width:65px;font-family:'JetBrains Mono',monospace}
+.bar-track{flex:1;height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;transition:width .6s ease}
+.bar-pct{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text);min-width:28px;text-align:right}
+
+/* STACK */
+.stack-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.stack-tag{background:#0d0f14;border:1px solid var(--border);color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:10px;padding:2px 8px;border-radius:4px}
+
+/* ALERTS */
+.alert-row{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--border);font-size:11px}
+.alert-row:last-child{border-bottom:none}
+
+/* STATUS BAR */
+.status-bar{display:flex;flex-wrap:wrap;gap:16px;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)}
+.status-bar b{color:var(--text)}
+
+@media(max-width:700px){
+  .two-col{grid-template-columns:1fr}
+  .grid-3{grid-template-columns:1fr 1fr}
+}

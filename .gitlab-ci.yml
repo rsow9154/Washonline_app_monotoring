@@ -1,0 +1,92 @@
+stages:
+  - test
+  - build
+  - deploy
+
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local=.m2/repository"
+
+# ── BACKEND ───────────────────────────────────────────────────────────────────
+
+backend:test:
+  stage: test
+  image: maven:3.9.6-eclipse-temurin-17
+  cache:
+    paths: [.m2/repository]
+  script:
+    - cd backend
+    - mvn test -Dspring.profiles.active=test
+    - mvn jacoco:report
+    - mvn jacoco:check   # Échoue si couverture < 85%
+  artifacts:
+    reports:
+      junit: backend/target/surefire-reports/TEST-*.xml
+    paths:
+      - backend/target/site/jacoco/
+    expire_in: 7 days
+  coverage: '/Total.*?([0-9]{1,3})%/'
+
+backend:build:
+  stage: build
+  image: maven:3.9.6-eclipse-temurin-17
+  cache:
+    paths: [.m2/repository]
+  script:
+    - cd backend
+    - mvn clean package -DskipTests
+  artifacts:
+    paths:
+      - backend/target/washonline-1.0.0.jar
+    expire_in: 1 day
+  only:
+    - main
+    - develop
+
+backend:docker:
+  stage: build
+  image: docker:24
+  services: [docker:24-dind]
+  script:
+    - docker build -t washonline-backend:$CI_COMMIT_SHORT_SHA ./backend
+  only:
+    - main
+
+# ── FRONTEND ──────────────────────────────────────────────────────────────────
+
+frontend:test:
+  stage: test
+  image: node:20-alpine
+  cache:
+    paths: [frontend/node_modules]
+  script:
+    - cd frontend
+    - npm install
+    - npm run build   # Vérifie que le build React passe
+
+frontend:build:
+  stage: build
+  image: node:20-alpine
+  script:
+    - cd frontend
+    - npm install
+    - npm run build
+  artifacts:
+    paths:
+      - frontend/dist/
+    expire_in: 1 day
+  only:
+    - main
+
+# ── DEPLOY ────────────────────────────────────────────────────────────────────
+
+deploy:production:
+  stage: deploy
+  image: alpine
+  script:
+    - echo "Deploy WASHONLINE → production"
+    - echo "Backend JAR + Frontend dist prêts"
+  environment:
+    name: production
+  only:
+    - main
+  when: manual
